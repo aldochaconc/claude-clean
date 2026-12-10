@@ -6,6 +6,24 @@ servers, memory files, settings layers) for `$HOME` and every directory where a
 session ran, marks what is broken, partial or left over, and opens the file
 behind each node in an editor.
 
+## Screenshots
+
+The tree of a setup, by status, with what is left over:
+
+![Graph of a Claude Code setup](docs/screenshots/graph.png)
+
+A node referenced in the chat with the Claude Code session:
+
+![Graph with the chat panel](docs/screenshots/chat.png)
+
+A broken hook, its facts, and its settings file opened at the declaration:
+
+![Node detail and file editor](docs/screenshots/detail.png)
+
+Every component as a table:
+
+![Table view](docs/screenshots/table.png)
+
 ## Requirements
 
 - Node.js 26 or later
