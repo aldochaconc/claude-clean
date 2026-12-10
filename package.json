@@ -9,11 +9,12 @@
     "node": ">=26"
   },
   "scripts": {
-    "build": "esbuild web/src/main.ts --bundle --format=esm --target=es2023 --outfile=web/dist/app.js",
-    "start": "npm run build && node server/main.ts",
-    "check": "tsc -p tsconfig.json && tsc -p web/tsconfig.json && eslint . && prettier --check .",
+    "build": "node web/build.ts",
+    "start": "npm run build && node server/src/main.ts",
+    "typecheck": "tsc -p server && tsc -p web",
+    "check": "npm run typecheck && eslint . && prettier --check .",
     "fix": "eslint --fix . && prettier --write .",
-    "test": "node --test \"test/*.test.ts\""
+    "test": "node --test \"server/test/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

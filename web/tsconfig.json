@@ -12,5 +12,5 @@
     "types": [],
     "skipLibCheck": true
   },
-  "include": ["src", "../server/model.ts"]
+  "include": ["src", "build.ts", "../server/src/model.ts"]
 }
