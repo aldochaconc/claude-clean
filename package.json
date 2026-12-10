@@ -1,0 +1,29 @@
+{
+  "name": "claude-clean",
+  "version": "0.1.0",
+  "description": "Local viewer and editor for a Claude Code setup",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "esbuild web/src/main.ts --bundle --format=esm --target=es2023 --outfile=web/dist/app.js",
+    "start": "npm run build && node server/main.ts",
+    "check": "tsc -p tsconfig.json && tsc -p web/tsconfig.json && eslint . && prettier --check .",
+    "fix": "eslint --fix . && prettier --write .",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

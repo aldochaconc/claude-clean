@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="token" content="__TOKEN__" />
+    <title>claude-clean</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1 id="title">claude-clean</h1>
+        <button id="rescan" class="icon-button" title="Rescan">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+            <path d="M12.5 1.5v3h-3" />
+          </svg>
+        </button>
+        <button id="rescan-cli" class="icon-button" title="Rescan and rerun claude plugin list in every directory">
+          CLI
+        </button>
+      </div>
+      <div id="scan-meta">Scanning</div>
+      <div class="search-box">
+        <input
+          type="text"
+          id="search"
+          placeholder="Search"
+          title="Enter: search the graph · typing: filter the table"
+        />
+      </div>
+      <div id="result-count"></div>
+      <div id="lenses"></div>
+      <h2>Places</h2>
+      <div id="places"></div>
+      <details id="help">
+        <summary>Keys and colors</summary>
+        <table class="keys-table">
+          <tr>
+            <th>Click</th>
+            <td>select; open and light its path and contents</td>
+          </tr>
+          <tr>
+            <th>Click selected · right click</th>
+            <td>open or close the branch</td>
+          </tr>
+          <tr>
+            <th>Double click</th>
+            <td>detail, and the file at its declaring line</td>
+          </tr>
+          <tr>
+            <th>Esc</th>
+            <td>leave the text box · back to chat · clear selection</td>
+          </tr>
+          <tr>
+            <th>Enter · Shift+Enter</th>
+            <td>send · new line</td>
+          </tr>
+          <tr>
+            <th>Drag · wheel</th>
+            <td>pan · Shift+wheel: horizontal</td>
+          </tr>
+          <tr>
+            <th>Ctrl+wheel · pinch · + − 0</th>
+            <td>zoom at the pointer</td>
+          </tr>
+          <tr>
+            <th>Drag a border</th>
+            <td>resize the panels</td>
+          </tr>
+          <tr>
+            <th>Ctrl+S</th>
+            <td>save the file</td>
+          </tr>
+        </table>
+        <div class="shapes">
+          <span class="square-swatch"></span> directory <span class="dot muted-dot"></span> item
+          <span class="has-file">underlined</span> has a file
+        </div>
+        <div id="legend"></div>
+        <div class="merge-order">Settings merge: managed &gt; remote &gt; local &gt; project &gt; user</div>
+      </details>
+    </aside>
+    <div class="splitter" data-target="sidebar"></div>
+    <main>
+      <div id="graph-viewport"><svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div id="toolbar">
+        <div class="segmented">
+          <button id="view-graph" class="selected">Graph</button>
+          <button id="view-table">Table</button>
+        </div>
+        <div class="segmented" title="Open the tree to">
+          <button id="open-folders">Folders</button>
+          <button id="open-level-1">1</button>
+          <button id="open-level-2">2</button>
+          <button id="open-level-3">3</button>
+          <button id="open-all">All</button>
+        </div>
+        <div id="breadcrumbs"></div>
+      </div>
+      <button id="open-panel" hidden>Chat<span id="unread-closed" class="badge" hidden></span></button>
+      <div id="zoom">
+        <button id="zoom-out" title="Zoom out (−)">−</button>
+        <span id="zoom-percent">100 %</span>
+        <button id="zoom-in" title="Zoom in (+)">+</button>
+        <button id="zoom-reset" title="Actual size (0)">100 %</button>
+        <button id="zoom-fit" title="Whole graph">Fit</button>
+      </div>
+      <div id="table-viewport">
+        <table id="table">
+          <thead>
+            <tr id="table-head"></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <div id="failure" hidden></div>
+    </main>
+    <div class="splitter" data-target="panel" id="panel-splitter" hidden></div>
+    <section id="panel" hidden>
+      <div class="panel-header">
+        <div class="segmented">
+          <button id="tab-chat" class="selected">Chat<span id="unread-tab" class="badge" hidden></span></button>
+          <button id="tab-detail">Detail</button>
+        </div>
+        <span class="spacer"></span>
+        <button id="close-panel" class="icon-button" title="Close the panel">✕</button>
+      </div>
+      <div id="chat-pane">
+        <div id="messages"></div>
+        <div id="typing" hidden><i></i><i></i><i></i>Claude is working</div>
+        <div id="chat-banner" hidden></div>
+        <div id="composer">
+          <div id="reference" hidden>
+            <span class="dot" id="reference-dot"></span>
+            <span id="reference-text"></span>
+            <button id="reference-remove" title="Remove the reference">✕</button>
+          </div>
+          <div class="input-box">
+            <textarea id="message-input" rows="1" placeholder="Message"></textarea>
+            <button id="send-message" title="Send (Enter)">↑</button>
+          </div>
+          <div id="send-error" hidden></div>
+        </div>
+      </div>
+      <div id="detail-pane" class="empty" hidden>
+        <div id="detail-empty">Nothing selected</div>
+        <div class="detail-header"><div id="detail-title"></div></div>
+        <div id="detail-tags"></div>
+        <div id="detail-section">
+          <div class="section-toggle" id="detail-toggle">▾ Detail</div>
+          <div id="detail-facts"></div>
+        </div>
+        <div id="file-section">
+          <div class="file-header">
+            <span id="file-path"></span>
+            <button id="secondary-file" hidden></button>
+          </div>
+          <div id="file-notes"></div>
+          <textarea id="editor" spellcheck="false"></textarea>
+          <div class="editor-footer">
+            <span id="editor-status"></span>
+            <button id="discard">Discard</button>
+            <button id="save" class="selected">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
